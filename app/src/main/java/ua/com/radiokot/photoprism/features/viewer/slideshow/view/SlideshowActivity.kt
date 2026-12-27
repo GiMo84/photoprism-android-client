@@ -32,6 +32,7 @@ import ua.com.radiokot.photoprism.features.viewer.slideshow.view.model.Slideshow
 import ua.com.radiokot.photoprism.features.viewer.view.MediaViewerPageViewHolder
 import ua.com.radiokot.photoprism.features.viewer.view.VideoPlayerViewHolder
 import ua.com.radiokot.photoprism.features.viewer.view.ViewerEndlessScrollListener
+import ua.com.radiokot.photoprism.features.viewer.view.ViewerWindowColorModeHandler
 import ua.com.radiokot.photoprism.features.viewer.view.model.MediaViewerPage
 import ua.com.radiokot.photoprism.features.viewer.view.model.VideoPlayerCacheViewModel
 import ua.com.radiokot.photoprism.util.FullscreenInsetsCompat
@@ -216,12 +217,21 @@ class SlideshowActivity : BaseActivity() {
             )
         }
 
+        val colorModeHandler = ViewerWindowColorModeHandler(
+            window = window,
+            viewPager = this,
+        )
+
         val fastAdapter = FastAdapter.with(viewerPagesAdapter).apply {
             stateRestorationPolicy =
                 RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
 
             addEventHook(object : EventHook<MediaViewerPage> {
                 override fun onBind(viewHolder: RecyclerView.ViewHolder): View? {
+                    if (viewHolder is MediaViewerPageViewHolder<*>) {
+                        colorModeHandler.observe(viewHolder)
+                    }
+
                     if (viewHolder is VideoPlayerViewHolder) {
                         setUpVideoViewer(viewHolder)
                     }

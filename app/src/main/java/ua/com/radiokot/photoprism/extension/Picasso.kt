@@ -8,6 +8,7 @@ import com.squareup.picasso.RequestCreator
 import com.squareup.picasso.Target
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Single
+import ua.com.radiokot.photoprism.util.images.HardwareBitmapTransformation
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -20,6 +21,21 @@ fun RequestCreator.hardwareOr565(): RequestCreator = apply {
         config(Bitmap.Config.HARDWARE)
     } else {
         config(Bitmap.Config.RGB_565)
+    }
+}
+
+/**
+ * Same as [hardwareOr565], but keeps the gain map of Ultra HDR images on Android 14+.
+ *
+ * Resizing a bitmap decoded as [Bitmap.Config.HARDWARE] loses its gain map,
+ * so the image is decoded and resized in the regular memory, and only then moved to the graphics one.
+ */
+fun RequestCreator.hardwareWithGainmapOr565(): RequestCreator = apply {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        config(Bitmap.Config.ARGB_8888)
+        transform(HardwareBitmapTransformation)
+    } else {
+        hardwareOr565()
     }
 }
 

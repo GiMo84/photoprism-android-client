@@ -219,6 +219,11 @@ class MediaViewerActivity : BaseActivity() {
             )
         }
 
+        val colorModeHandler = ViewerWindowColorModeHandler(
+            window = window,
+            viewPager = this,
+        )
+
         val fastAdapter = FastAdapter.with(viewerPagesAdapter).apply {
             stateRestorationPolicy =
                 RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
@@ -257,6 +262,10 @@ class MediaViewerActivity : BaseActivity() {
 
             addEventHook(object : EventHook<MediaViewerPage> {
                 override fun onBind(viewHolder: ViewHolder): View? {
+                    if (viewHolder is MediaViewerPageViewHolder<*>) {
+                        colorModeHandler.observe(viewHolder)
+                    }
+
                     if (viewHolder is VideoPlayerViewHolder) {
                         setUpVideoViewer(viewHolder)
                     } else if (viewHolder is Panorama2DPreviewViewerPage.ViewHolder) {

@@ -13,6 +13,14 @@ abstract class MediaViewerPageViewHolder<Page : MediaViewerPage>(
 ) : FastAdapter.ViewHolder<Page>(itemView) {
     private var onContentPresentedListener: (() -> Unit)? = null
 
+    private var onContentChangedListener: (() -> Unit)? = null
+
+    /**
+     * Whether an image with a gain map (Ultra HDR) is currently visible on the page.
+     */
+    open val isShowingHdrImage: Boolean
+        get() = false
+
     /**
      * Whether the content is presented (image loading finished, video playback ended).
      */
@@ -30,9 +38,18 @@ abstract class MediaViewerPageViewHolder<Page : MediaViewerPage>(
         }
     }
 
+    /**
+     * Sets a listener to be invoked each time the page may have started
+     * showing something different, unlike the one-time [doOnContentPresented].
+     */
+    fun setOnContentChangedListener(onContentChanged: () -> Unit) {
+        onContentChangedListener = onContentChanged
+    }
+
     @CallSuper
     override fun bindView(item: Page, payloads: List<Any>) {
         isContentPresented = false
+        onContentChanged()
     }
 
     @CallSuper
@@ -42,8 +59,13 @@ abstract class MediaViewerPageViewHolder<Page : MediaViewerPage>(
         isContentPresented = false
     }
 
+    protected fun onContentChanged() {
+        onContentChangedListener?.invoke()
+    }
+
     protected fun onContentPresented() {
         isContentPresented = true
+        onContentChanged()
 
         if (itemView.isAttachedToWindow) {
             onContentPresentedListener?.invoke()

@@ -10,7 +10,8 @@ import org.koin.core.scope.Scope
 import ua.com.radiokot.photoprism.R
 import ua.com.radiokot.photoprism.databinding.PagerItemMediaViewerImageBinding
 import ua.com.radiokot.photoprism.di.DI_SCOPE_SESSION
-import ua.com.radiokot.photoprism.extension.hardwareOr565
+import ua.com.radiokot.photoprism.extension.hardwareWithGainmapOr565
+import ua.com.radiokot.photoprism.extension.hasGainmap
 import ua.com.radiokot.photoprism.features.gallery.data.model.GalleryMedia
 import ua.com.radiokot.photoprism.features.viewer.view.MediaViewerPageViewHolder
 import ua.com.radiokot.photoprism.features.viewer.view.ZoomablePhotoView
@@ -40,6 +41,9 @@ class ImageViewerPage(
         override val scope: Scope
             get() = getKoin().getScope(DI_SCOPE_SESSION)
 
+        override val isShowingHdrImage: Boolean
+            get() = view.photoView.hasGainmap
+
         private val picasso: Picasso by inject()
         private var isLoadingFinished = false
 
@@ -67,7 +71,7 @@ class ImageViewerPage(
 
             picasso
                 .load(item.previewUrl)
-                .hardwareOr565()
+                .hardwareWithGainmapOr565()
                 // Picasso deferred fit is no good when we want to resize the image
                 // considering the zoom factor, so the zoom actually makes sense.
                 .resize(item.imageViewSize.width, item.imageViewSize.height)
