@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Showing Ultra HDR photos in HDR in the viewer and slideshow on Android 14+, if the PhotoPrism previews contain gain maps
-- Showing wide color gamut photos without reducing their colors in the viewer and slideshow
+- Showing wide color gamut photos without reducing their colors in the gallery, viewer and slideshow
 
 ## [1.47.2] - 2026-12-19
 

@@ -83,6 +83,7 @@
 
         <activity
             android:name=".features.gallery.view.GalleryActivity"
+            android:colorMode="wideColorGamut"
             android:exported="true"
             android:launchMode="singleTask"
             android:resizeableActivity="true"
@@ -249,6 +250,7 @@
 
         <activity
             android:name=".features.gallery.view.GallerySingleRepositoryActivity"
+            android:colorMode="wideColorGamut"
             android:exported="false"
             android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize" />
